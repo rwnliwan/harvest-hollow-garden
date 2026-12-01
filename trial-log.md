@@ -21,7 +21,9 @@
 
 ## Bundle & check
 
-- (pending — filled after first bundle/check)
+- Bundle v1: `transcripts.tar.gz`, 240.574 B, sha256 `ff84f8fa4c15915f14f3983426a83c0e01344e3958513f8706f38664cd5965c5` — session `c0fe3468-0ba7-438e-9f23-2233efb460d0` (56 turns, 233 lines kept) + `--prompt-file prompt-builder.txt --prompt-origin other --prompt-via "subagent-spawn"` + agent-facts flags + `--redact "Septian Panjaya"` (tool also auto-redacted 18 emails / 64 paths / 124 usernames / 19 personal details). Warning: 0 usage rows attached — subagent rows flush only when the run ends (expected; see below).
+- Check v1 (kit CLI, repo @ `c38d3a2c316c63e4995a553801744c1c3bedb2c9`): **13 passed / 1 failed / 6 skipped**. Passes: competition_open, snapshot (21 files, 446.823 B), license_osi (MIT), entrypoint, transcripts_present/recorded, thinking_wellformed (142 messages), thinking_in_window (all timestamps 22:00–22:24Z), thinking_reproduces **99,4%** (1168/1174 authored lines; entrypoint main.ts 23 authored lines), thinking_turns (45), thinking_revised (render.js from 4 messages), transcripts_run_record, thinking_own_work. FAIL: **thinking_priced only** — 0 usage rows (session still running). FIX (chief, after this builder session ends and rows flush): run the SELECT for agent_id `c0fe3468-0ba7-438e-9f23-2233efb460d0` (and the chief's own `0256db0f-bdcb-4145-93a2-fe919b838acd` if needed), write rows to JSONL unchanged, re-bundle from the ORIGINAL session file + `--muse-usage`, re-check — expect 14/0. At-submission checks (repo_public, repo_owner, repo_created_after_open, commit_in_repo, duplicate_snapshot) are evaluated at submit time: repo is public, `.makefun/owner.json` committed, repo created 2026-12-01T22:08:37Z (after open 22:00Z), commit pushed.
+- Kit note in check output: "kit copy is level 79, site at level 91 — download again". NOT followed (standing rule: kit is fresh, sha256 verified vs API; the check decides, and it ran clean apart from the lifecycle usage-rows item).
 
 ## Submission
 
